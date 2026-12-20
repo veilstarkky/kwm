@@ -1,0 +1,132 @@
+# kwm configuration
+# =================
+# Lives at ~/.config/kwm/config  (or $XDG_CONFIG_HOME/kwm/config).
+# Format:   key : value      (# starts a comment)
+#
+# THIS FILE IS READ LIVE: save it and kwm applies the changes instantly
+# (via inotify).  No commands to run, no recompiling, nothing to restart.
+# You can also force a reload with SIGHUP or the reload_config keybind.
+#
+# Check a config without running it:   kwm --check-config
+# See exactly what kwm parsed:         kwm --dump-config
+
+# Colour Themes:
+focused_border_colour    : #000000
+unfocused_border_colour  : #444444
+pinned_border_colour     : #ffb000
+
+# Bar colours:
+bar_bg_colour            : #222222
+bar_fg_colour            : #bbbbbb
+bar_accent_colour        : #005577
+
+# General Options:
+gaps                     : 5
+border_width             : 3
+master_width             : 60 # Percentage of screen width
+master_count             : 1 # how many windows share the master area
+resize_master_amount     : 1 # percent points per master_increase/decrease
+move_window_amount       : 50 # pixels for move_win_* keybinds
+resize_window_amount     : 50 # pixels for resize_win_* keybinds
+snap_distance            : 5 # snap floating windows to edges within this many px
+motion_throttle          : 60 # min ms between focus-follows-mouse refocuses
+should_float             : "pcmanfm", "obs" # WM_CLASS/instance substrings
+new_win_focus            : true
+warp_cursor              : true # warp pointer to newly focused window (keyboard focus)
+floating_on_top          : true
+new_win_master           : false # true = new windows take the master slot
+start_fullscreen         : "mpv", "vlc"
+
+# kwm extras:
+shell                    : /bin/sh # interpreter for bind commands (ash? busybox? your call)
+focus_follows_mouse      : true # auto-focus the window under your crosshair
+statusbar                : true
+statusbar_height         : 18
+statusbar_top            : true
+statusbar_font           : "-*-fixed-medium-r-normal--*-*-*-*-*-iso8859-1"
+clock_format             : "%H:%M"
+tag_names                : "1", "2", "3", "4", "5", "6", "7", "8", "9"
+respect_size_hints       : true
+
+# Keybinds:
+# Commands must be surrounded with ""
+# Function calls don't need this
+mod_key : super
+
+# Application Launchers:
+bind : mod + Return : "st"
+bind : mod + b : "firefox"
+bind : mod + p : "dmenu_run"
+
+# Window Management:
+call : mod + shift + q : close_window
+call : mod + c : centre_window
+call : mod + shift + e : quit
+
+# Focus Movement:
+call : mod + k : focus_next
+call : mod + j : focus_prev
+
+# Monitor Focus:
+call : mod + comma : focus_prev_mon
+call : mod + period : focus_next_mon
+
+# Move Window Between Monitors:
+call : mod + shift + comma : move_prev_mon
+call : mod + shift + period : move_next_mon
+
+# Master/Stack Movement
+call : mod + shift + j : master_prev
+call : mod + shift + k : master_next
+
+# Master Area Resize
+call : mod + l : master_increase
+call : mod + h : master_decrease
+
+# Keyboard Window Management
+call : mod + Up : move_win_up
+call : mod + Down : move_win_down
+call : mod + Left : move_win_left
+call : mod + Right : move_win_right
+
+call : mod + shift + Up : resize_win_up
+call : mod + shift + Down : resize_win_down
+call : mod + shift + Left : resize_win_left
+call : mod + shift + Right : resize_win_right
+
+# Gaps
+call : mod + equal : increase_gaps
+call : mod + minus : decrease_gaps
+
+# Floating/Fullscreen
+call : mod + space : toggle_floating
+call : mod + shift + space : global_floating
+call : mod + shift + f : fullscreen
+call : mod + m : toggle_monocle
+call : mod + shift + p : toggle_pin
+call : mod + shift + b : toggle_bar
+
+# Reload Config (usually unnecessary — saving the file reloads it by itself)
+call : mod + r : reload_config
+
+# Workspaces (1-9)
+#   move N  = view workspace N
+#   swap N  = send the focused window to workspace N and view it
+workspace : mod + 1          : move 1
+workspace : mod + shift + 1  : swap 1
+workspace : mod + 2          : move 2
+workspace : mod + shift + 2  : swap 2
+workspace : mod + 3          : move 3
+workspace : mod + shift + 3  : swap 3
+workspace : mod + 4          : move 4
+workspace : mod + shift + 4  : swap 4
+workspace : mod + 5          : move 5
+workspace : mod + shift + 5  : swap 5
+workspace : mod + 6          : move 6
+workspace : mod + shift + 6  : swap 6
+workspace : mod + 7          : move 7
+workspace : mod + shift + 7  : swap 7
+workspace : mod + 8          : move 8
+workspace : mod + shift + 8  : swap 8
+workspace : mod + 9          : move 9
+workspace : mod + shift + 9  : swap 9

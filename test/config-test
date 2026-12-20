@@ -1,0 +1,36 @@
+# kwm test configuration (used by test/run-tests.sh)
+focused_border_colour    : #005577
+unfocused_border_colour  : #444444
+pinned_border_colour     : #ffb000
+bar_bg_colour            : #222222
+bar_fg_colour            : #bbbbbb
+bar_accent_colour        : #005577
+
+gaps                     : 5
+border_width             : 2
+master_width             : 60
+master_count             : 1
+snap_distance            : 5
+motion_throttle          : 60
+should_float             : "floatme"
+new_win_focus            : true
+warp_cursor              : false
+floating_on_top          : true
+new_win_master           : false
+start_fullscreen         : ""
+
+focus_follows_mouse      : true
+statusbar                : true
+statusbar_height         : 18
+statusbar_top            : true
+clock_format             : "%H:%M"
+
+mod_key : super
+bind : mod + Return : "true"
+call : mod + shift + q : close_window
+call : mod + r : reload_config
+call : mod + space : toggle_floating
+call : mod + m : toggle_monocle
+workspace : mod + 1 : move 1
+workspace : mod + shift + 1 : swap 1
+workspace : mod + 2 : move 2
